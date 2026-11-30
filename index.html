@@ -1,40 +1,97 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#08111d" />
+  <title>LAST DROP — Battle Royale</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
 
-LAST DROP / SURVIVE
-PLAYERS LEFT6
-ELIMINATIONS0
-TIME00:00
-SAFE ZONE · 60s UNTIL SHRINK
+  <div id="hud">
+    <div id="topbar">
+      <div id="brand">LAST DROP <span style="color:#67e8f9">/</span> SURVIVE</div>
+      <div id="matchInfo">
+        <div class="metric panel"><small>PLAYERS LEFT</small><strong id="playersLeft">6</strong></div>
+        <div class="metric panel"><small>ELIMINATIONS</small><strong id="kills">0</strong></div>
+        <div class="metric panel"><small>TIME</small><strong id="clock">00:00</strong></div>
+      </div>
+    </div>
 
+    <div id="stormNotice" class="panel">SAFE ZONE · 60s UNTIL SHRINK</div>
+    <div id="miniMap"><canvas id="mapCanvas" width="240" height="240"></canvas></div>
+    <div id="feed"></div>
+    <div id="crosshair"></div>
+    <div id="hitmarker">×</div>
 
+    <div id="bottomLeft">
+      <div id="healthPanel" class="panel">
+        <div class="barlabel"><span>HEALTH</span><span id="healthText">100</span></div>
+        <div class="bar"><div id="healthFill" class="fill"></div></div>
+        <div class="barlabel"><span>SHIELD</span><span id="shieldText">50</span></div>
+        <div class="bar" style="margin-bottom:0"><div id="shieldFill" class="fill"></div></div>
+      </div>
+    </div>
 
-×
-HEALTH100
+    <div id="bottomRight">
+      <div id="weaponPanel" class="panel">
+        <div id="weaponName">AR-9 · ASSAULT RIFLE</div>
+        <div id="ammo">30 <span>/ 150</span></div>
+        <div id="reloadHint">[R] RELOAD</div>
+      </div>
+    </div>
 
-SHIELD50
+    <div id="centerMessage">
+      <strong id="centerBig">ZONE MOVING</strong>
+      <span id="centerSmall">GET TO THE SAFE AREA</span>
+    </div>
+    <div id="toast"></div>
+  </div>
 
-AR-9 · ASSAULT RIFLE
-30 / 150
-[R] RELOAD
-ZONE MOVINGGET TO THE SAFE AREA
+  <div id="mobileControls">
+    <div id="stickBase"><div id="stickKnob"></div></div>
+    <div id="lookZone"></div>
+    <div id="fireBtn" class="touchBtn">FIRE</div>
+    <div id="reloadBtn" class="touchBtn">RELOAD</div>
+    <div id="sprintBtn" class="touchBtn">RUN</div>
+  </div>
 
+  <div id="startScreen">
+    <div class="modal">
+      <div class="eyebrow">SOLO · LAST PLAYER STANDING</div>
+      <h1>LAST<br><span style="color:#67e8f9">DROP.</span></h1>
+      <p class="sub">You dropped into the arena with five AI rivals. Loot up, keep moving, and be the last one standing when the storm closes in.</p>
 
+      <div class="features">
+        <div class="feature"><b>06 PLAYERS</b><small>You + 5 AI opponents</small></div>
+        <div class="feature"><b>SHRINKING ZONE</b><small>Stay inside the safe circle</small></div>
+        <div class="feature"><b>FIRST PERSON</b><small>3D movement and aiming</small></div>
+        <div class="feature"><b>SCAVENGE</b><small>Find ammo and med kits</small></div>
+      </div>
 
-FIRE
-RELOAD
-RUN
-SOLO · LAST PLAYER STANDING
-LAST DROP.
-You dropped into the arena with five AI rivals. Loot up, keep moving, and be the last one standing when the storm closes in.
-06 PLAYERSYou + 5 AI opponents
-SHRINKING ZONEStay inside the safe circle
-FIRST PERSON3D movement and aiming
-SCAVENGEFind ammo and med kits
-DROP INTO THE ARENA
-Desktop: WASD move · Mouse aim · Click fire · Shift sprint · R reload
-Phone/tablet: left joystick move · drag right side to aim · FIRE button shoots
-MATCH COMPLETE
-VICTORY
+      <button id="startBtn">DROP INTO THE ARENA</button>
 
-PLAY AGAIN
-LAST DROP · SOLO BATTLE ROYALE
+      <div class="fine">
+        Desktop: WASD move · Mouse aim · Click fire · Shift sprint · R reload<br>
+        Phone/tablet: left joystick move · drag right side to aim · FIRE button shoots
+      </div>
+    </div>
+  </div>
+
+  <div id="endScreen">
+    <div class="modal">
+      <div class="eyebrow" id="endEyebrow">MATCH COMPLETE</div>
+      <div id="endTitle">VICTORY</div>
+      <div id="endStats"></div>
+      <button id="againBtn">PLAY AGAIN</button>
+      <div class="fine">LAST DROP · SOLO BATTLE ROYALE</div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
